@@ -13,7 +13,7 @@ intents = discord.Intents.default()
 intents.members = True  # Required for member join events
 intents.message_content = True
 
-bot = commands.Bot(command_prefix='!', intents=intents)
+bot = commands.Bot(command_prefix='w!', intents=intents)
 
 # Welcome channel ID - Replace with your channel ID
 WELCOME_CHANNEL_ID = 1431752582673727644  # CHANGE THIS
@@ -65,13 +65,13 @@ async def on_member_join(member):
         description=f"""
         **{member.mention}** has joined the server!
         
-        **> Member Count:** `{member.guild.member_count}`
-        **> Account Created:** <t:{int(member.created_at.timestamp())}:R>
+       > ** Member Count:** `{member.guild.member_count}`
+       > ** Account Created:** <t:{int(member.created_at.timestamp())}:R>
         
         **About Server:**
         • Server News: <#1431752582673727646>
         • Introduce Yourself in: <#1431752583147688081>
-        • Grab Warrior Products: <#ROLES_CHANNEL_ID>
+        • Grab Warrior Products: <#1431752583147688079>
         
         *Enjoy Your Stay!*
         """,
@@ -83,27 +83,23 @@ async def on_member_join(member):
         avatar_url = member.avatar.url
         embed.set_thumbnail(url=avatar_url)
     
-    # Set server icon
-    if member.guild.icon:
-        embed.set_image(url=member.guild.icon.url)
     
     # Footer with timestamp
     embed.set_footer(
-        text=f"ID: {member.id} • {WELCOME_CONFIG['footer_text']}",
+        text=f"{WELCOME_CONFIG['footer_text']}",
         icon_url=member.guild.icon.url if member.guild.icon else None
     )
-    embed.timestamp = datetime.utcnow()
     
     # Add fields with premium design
     embed.add_field(
-        name="**User Info**",
-        value=f"**Username:** {member.name}\n**Discriminator:** #{member.discriminator}\n**Joined Discord:** <t:{int(member.created_at.timestamp())}:D>",
+        name="> **User Info**",
+        value=f"- **Username:** ``{member.name}``\n- ID: ``{member.id}``\n- **Joined Discord:** <t:{int(member.created_at.timestamp())}:D>",
         inline=True
     )
     
     embed.add_field(
-        name="**Server Status**",
-        value=f"**Members:** {member.guild.member_count}\n**Roles:** {len(member.guild.roles)}\n**Channels:** {len(member.guild.channels)}",
+        name="> **Server Status**",
+        value=f"- **Members:** ``{member.guild.member_count}``\n**Roles:** ``{len(member.guild.roles)}``\n**Channels:** ``{len(member.guild.channels)}``",
         inline=True
     )
     
@@ -114,7 +110,7 @@ async def on_member_join(member):
     try:
         # Send welcome message with member mention
         await welcome_channel.send(
-            content=f"{member.mention} New Member Joined! | Everyone welcome them!",
+            content=f"||{member.mention}||",
             embed=embed
         )
         
