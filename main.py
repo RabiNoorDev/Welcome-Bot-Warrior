@@ -13,7 +13,7 @@ intents = discord.Intents.default()
 intents.members = True  # Required for member join events
 intents.message_content = True
 
-bot = commands.Bot(command_prefix='w!', intents=intents)
+bot = commands.Bot(command_prefix='!', intents=intents)
 
 # Welcome channel ID - Replace with your channel ID
 WELCOME_CHANNEL_ID = 1431752582673727644  # CHANGE THIS
@@ -34,10 +34,10 @@ async def on_ready():
     # Set bot status
     await bot.change_presence(
         activity=discord.Activity(
-            type=discord.ActivityType.watching,
-            name=f"new members join | {len(bot.guilds)} servers"
+            type=discord.ActivityType.playing,
+            name=f"Made By Subhan"
         ),
-        status=discord.Status.online
+        status=discord.Status.dnd
     )
     
     # Print startup banner
